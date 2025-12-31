@@ -34,6 +34,8 @@ class BankNames(AutoEnum):
     TRUST = auto()
     TDCT = auto()
     BMO = auto()
+    CIMB=auto()
+    CIMB_BANK=auto()
 
 
 class InternalBankNames(AutoEnum):
