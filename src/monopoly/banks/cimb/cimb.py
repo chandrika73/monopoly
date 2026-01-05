@@ -56,11 +56,11 @@ class CIMB(BankBase):
 
     identifiers = [
         [
-            TextIdentifier("CIMB"),
+            TextIdentifier("CIMB BANK"),
             MetadataIdentifier(creator="Quadient CXM AG"),
         ],
         [
-            TextIdentifier("CIMB"),
+            TextIdentifier("CIMB BANK"),
             MetadataIdentifier(creator="Quadient"),
         ],
     ]
