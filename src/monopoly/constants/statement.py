@@ -100,6 +100,7 @@ class StatementBalancePatterns(RegexEnum):
         r"(?P<description>Previous balance?)\s+"
         rf"(?P<amount>{SharedPatterns.OPTIONAL_NEGATIVE_SYMBOL}\$?{SharedPatterns.COMMA_FORMAT})"
     )
+    CIMB = r"(?P<description>PREVIOUS BALANCE?)\s+" + SharedPatterns.AMOUNT_EXTENDED_WITHOUT_EOL
 
 
 class CreditTransactionPatterns(RegexEnum):
@@ -154,6 +155,15 @@ class CreditTransactionPatterns(RegexEnum):
         # transaction dr/cr with format -$999,000.00
         rf"(?P<amount>{SharedPatterns.OPTIONAL_NEGATIVE_SYMBOL}\$?{SharedPatterns.COMMA_FORMAT}|{SharedPatterns.ENCLOSED_COMMA_FORMAT}\s*"
     )
+    CIMB = (
+    rf"(?P<posting_date>\d{{2}}/\d{{2}})\s+"
+    rf"(?P<transaction_date>\d{{2}}/\d{{2}})\s+"
+    r"(?P<description>[A-Z0-9\-\.\'\/\(\)!\&%, ]+?)\s+"
+    r"(?P<amount>"
+    r"\(?-?\d{1,3}(?:,\d{3})*\.\d{2}\)?"
+    r")"
+)
+
     CITIBANK = (
         rf"(?P<transaction_date>{ISO8601.DD_MMM})\s+" + SharedPatterns.DESCRIPTION + SharedPatterns.AMOUNT_EXTENDED
     )
@@ -235,6 +245,17 @@ class DebitTransactionPatterns(RegexEnum):
         r"(?P<description>(?!(Deposits)).+?)\s{2,}"
         rf"(?P<amount>{SharedPatterns.COMMA_FORMAT})"
         rf"[-\s]+(?P<balance>{SharedPatterns.OPTIONAL_NEGATIVE_SYMBOL}\$?{SharedPatterns.COMMA_FORMAT})"
+    )
+    CIMB = (
+        rf"\s*(?:(?P<transaction_date>{DateFormats.MMM}\s+{DateFormats.D})[-\s]+)?"
+        r"(?P<description>(?!(Deposits)).+?)\s{2,}"
+        rf"(?P<amount>{SharedPatterns.COMMA_FORMAT})"
+        rf"[-\s]+(?P<balance>{SharedPatterns.OPTIONAL_NEGATIVE_SYMBOL}\$?{SharedPatterns.COMMA_FORMAT})"
+    )
+    CIMB_CONSOLIDATED = (
+        rf"(?P<transaction_date>{ISO8601.DD_MM_YYYY})\s+"
+        + SharedPatterns.DESCRIPTION
+        + SharedPatterns.AMOUNT_EXTENDED_WITHOUT_EOL
     )
     DBS = (
         rf"(?P<transaction_date>{ISO8601.DD_MMM})\s+"
